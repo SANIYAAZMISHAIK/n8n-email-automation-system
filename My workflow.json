@@ -1,0 +1,117 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "bf2dda2b-8e92-4755-9efa-f1a6311eab50",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xOAx2GbfuuSVug5kyphO2Uc4oq2d71J_ATr5VFQ1LIk",
+          "mode": "list",
+          "cachedResultName": "Emails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xOAx2GbfuuSVug5kyphO2Uc4oq2d71J_ATr5VFQ1LIk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xOAx2GbfuuSVug5kyphO2Uc4oq2d71J_ATr5VFQ1LIk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "aceada33-5b1a-42c9-8433-9cd15031c866",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "V0Jkd7Z3wh1uz227",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Hi from saniya",
+        "emailType": "text",
+        "message": "Hello what are u doing",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "712c9d4e-309f-4925-a295-bd0b4000dcf0",
+      "name": "Send a message",
+      "webhookId": "95adb048-4dd0-4fea-87de-33495127bcfc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "oWhMm67A8LKdNp3P",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8a46f8c8-24d2-4380-8daa-fb4886075e21",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d636b4c7bf8afbb58d069667604e33d2cafd00c6f44cd3b59bafb55065268782"
+  },
+  "nodeGroups": [],
+  "id": "ExgXEyBDf1HjdDUr",
+  "tags": []
+}
